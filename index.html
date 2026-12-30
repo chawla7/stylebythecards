@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#110c1e">
+    <meta name="description" content="A free, beginner-friendly tarot reading for a little clarity, whenever you need it.">
+    <title>Style by the Cards — Find your own light</title>
+    <link rel="icon" href="/assets/logo-watermark.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Style by the Cards home">
+        <img src="/assets/logo-watermark.png" alt="" width="32" height="32">
+        <span>STYLE <i>by</i> THE CARDS</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#daily">Daily card</a>
+        <a href="#reading">Your reading</a>
+      </nav>
+      <a class="header-cta" href="#reading">Explore the cards <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="welcome-title">
+        <div class="hero-mark-wrap">
+          <img class="hero-mark" src="/assets/logo-watermark.png" alt="Style by the Cards watermark logo">
+          <span class="orbit orbit-one" aria-hidden="true"></span>
+          <span class="orbit orbit-two" aria-hidden="true"></span>
+          <p class="hero-mark-caption">A moment for you</p>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> YOUR INTUITION, ILLUMINATED <span></span></p>
+          <h1 id="welcome-title">The answers begin <em>within.</em></h1>
+          <p class="hero-intro">A little space to pause, reflect, and find your own light. Let the cards meet you exactly where you are.</p>
+          <a class="button button-gold" href="#reading">Begin your free reading <span aria-hidden="true">✦</span></a>
+          <p class="no-pressure">No sign-up. No cost. Just you and the cards.</p>
+        </div>
+        <figure class="hero-portrait">
+          <img src="/assets/tarot-reader.jpg" alt="Tarot reader portrait">
+          <figcaption>Trust the quiet voice within</figcaption>
+        </figure>
+        <span class="hero-star star-a" aria-hidden="true">✧</span>
+        <span class="hero-star star-b" aria-hidden="true">·</span>
+        <span class="hero-star star-c" aria-hidden="true">✦</span>
+      </section>
+
+      <section class="daily-section" id="daily" aria-labelledby="daily-heading">
+        <div class="section-heading">
+          <p class="eyebrow">A LITTLE GUIDANCE FOR TODAY</p>
+          <h2 id="daily-heading">Your daily card</h2>
+        </div>
+        <div class="daily-panel">
+          <div class="daily-card-slot" id="daily-card" aria-live="polite"></div>
+          <div class="daily-copy">
+            <p class="daily-date" id="daily-date"></p>
+            <h3 id="daily-title">A message for your day</h3>
+            <p id="daily-meaning">Take a breath and let today’s card find you.</p>
+            <a class="text-link" href="#reading">Explore a personal reading <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="daily-sun" aria-hidden="true">✺</div>
+        </div>
+      </section>
+
+      <section class="reading-section" id="reading" aria-labelledby="reading-heading">
+        <div class="section-heading">
+          <p class="eyebrow">THE CARDS ARE HERE WHEN YOU ARE</p>
+          <h2 id="reading-heading">Make room for a little clarity</h2>
+          <p>Choose what’s on your heart, then let the cards offer a fresh perspective.</p>
+        </div>
+        <div class="reading-controls">
+          <fieldset class="choice-group">
+            <legend>What would you like guidance on?</legend>
+            <div class="choice-row" id="category-options">
+              <button class="choice-button is-selected" type="button" data-category="general" aria-pressed="true">✧ <span>General</span></button>
+              <button class="choice-button" type="button" data-category="love" aria-pressed="false">♡ <span>Love</span></button>
+              <button class="choice-button" type="button" data-category="career" aria-pressed="false">☼ <span>Career</span></button>
+            </div>
+          </fieldset>
+          <label class="question-field" for="question">
+            <span>Your question <span class="optional">(optional)</span></span>
+            <textarea id="question" maxlength="240" rows="2" placeholder="What would you like to reflect on?"></textarea>
+            <span class="question-hint">Keep it open-ended; the cards are a tool for reflection.</span>
+          </label>
+          <fieldset class="choice-group spread-group">
+            <legend>Choose your reading</legend>
+            <div class="spread-row">
+              <button class="spread-button is-selected" type="button" data-spread="1" aria-pressed="true">
+                <span class="spread-icon spread-one" aria-hidden="true"><i></i></span>
+                <span><strong>One card</strong><small>A moment of insight</small></span>
+              </button>
+              <button class="spread-button" type="button" data-spread="3" aria-pressed="false">
+                <span class="spread-icon spread-three" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span><strong>Three cards</strong><small>Past · present · possibility</small></span>
+              </button>
+            </div>
+          </fieldset>
+          <div class="reading-actions">
+            <button class="button button-outline" id="shuffle-button" type="button">Shuffle the deck <span aria-hidden="true">⤨</span></button>
+            <button class="button button-gold" id="draw-button" type="button">Draw my cards <span aria-hidden="true">✦</span></button>
+          </div>
+          <p class="interaction-status" id="interaction-status" aria-live="polite"></p>
+        </div>
+        <div class="reading-result" id="reading-result" aria-live="polite" hidden></div>
+      </section>
+
+      <section class="deck-note" aria-label="About tarot">
+        <span aria-hidden="true">✧</span>
+        <p>Tarot is a mirror for reflection, not a prediction or a substitute for professional advice. Take what resonates, and leave the rest.</p>
+        <span aria-hidden="true">✧</span>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark" href="#top"><img src="/assets/logo-watermark.png" alt="" width="24" height="24"><span>STYLE <i>by</i> THE CARDS</span></a>
+      <p>Made for your moments of wonder. <span aria-hidden="true">✦</span></p>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
