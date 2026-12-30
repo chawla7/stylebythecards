@@ -1,18 +1,24 @@
 # Style by the Cards
 
-A free, mobile-friendly Major Arcana tarot reading site. It is plain HTML, CSS, and JavaScript, with no build step or client-side secrets. The supplied logo and portrait are in `assets/`.
+A free, mobile-friendly Major Arcana tarot reading site. It is plain HTML, CSS, and JavaScript, with no build step or client-side secrets. Static site files and the supplied logo and portrait are in `public/`; Cloudflare Pages Functions remain in the repository-root `functions/` directory.
 
 ## Publish with Cloudflare Pages
 
 1. Push this repository to GitHub.
 2. In Cloudflare, choose **Workers & Pages → Create → Pages → Connect to Git** and select this repository.
-3. Leave the build command empty and set the build output directory to `.`. Keep the project root at the repository root.
-4. Deploy. Pages serves `index.html`, the static assets, and the `/api/interpret` Pages Function.
+3. Leave the build command empty and set the build output directory to `public`. Keep the project root at the repository root.
+4. Deploy. Pages serves files from `public/` and discovers the `/api/interpret` Pages Function from the root `functions/` directory.
 
-For local preview, install Wrangler if needed and run:
+For local preview with Wrangler, serve the Pages output directory and the root Pages Function together:
 
 ```sh
-npx wrangler pages dev .
+npx wrangler pages dev public
+```
+
+For a manual deployment, run:
+
+```sh
+npx wrangler pages deploy public --project-name <your-cloudflare-pages-project-name>
 ```
 
 ## Readings
